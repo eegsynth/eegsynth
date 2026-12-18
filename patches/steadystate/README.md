@@ -1,0 +1,7 @@
+# Patch for Steadystate
+This is a patch in ongoing development, performed in several venues and configurations. The essential EEGsynth patch has remained mostly similar however, and includes the following parts:
+* A first frequency band captures occipital EEG alpha power (~10 Hz) determined on an individual basis (spectral module), manually adjusted on the basis of the average power spectrum. Alpha power is output as OSC, and with a Pure Data patch output to a (DC-coupled) audio interface (e.g. Expert Sleepers ES-8) as control voltage.
+* A second frequency determines the steady-state stimulation and EEG power estimate of the occipital steady-state response. The center frequency is output to OSC, and used in the Pure Data patch to create a sawtooth output at audio-rate to the audio interface, to be used for visual steady-state stimulation. The frequency band (center +/- width) is used to determine the steady-state response. This is output to OSC, and via the Pure Data patch send to the audio device as control voltage.
+* Generally, the two control voltages modulate minimally audio source (e.g. noise versus oscillator), and the degree of sound manipulation (e.g. waveshaping, distortion).
+
+As EEG hardware, either the Mentalab Explore or the G.Tec Unicorn are used. 
